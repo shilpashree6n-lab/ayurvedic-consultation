@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayurvedic Doctor Consultation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #faf8f0;
+  color: #263b27;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: #fffdf7;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0000000a;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: bold;
+  color: #315b2b;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  background: #315b2b;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero {
+  padding: 85px 8%;
+  background: linear-gradient(90deg,#f5f0df,#e8edda);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-content { max-width: 620px; }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px,5vw,62px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: #638343; }
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 28px;
+}
+
+.hero-image {
+  width: 340px;
+  max-width: 100%;
+  border-radius: 48% 48% 15px 15px;
+  object-fit: cover;
+}
+
+.section {
+  padding: 75px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.section-heading p { color: #777; }
+
+.doctors {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.doctor-card {
+  background: white;
+  border: 1px solid #e6e0ce;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 25px #00000008;
+}
+
+.doctor-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #eee9dc;
+}
+
+.doctor-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin: 20px 0 8px;
+}
+
+.doctor-card p {
+  color: #666;
+  margin: 9px 0;
+  line-height: 1.6;
+}
+
+.qualification {
+  color: #648044 !important;
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  background: #edf1df;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.doctor-card .btn { margin-top: 15px; }
+
+.benefits {
+  background: #edf0e2;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.benefit {
+  padding: 20px;
+}
+
+.benefit .symbol {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.benefit h3 { margin-bottom: 8px; }
+
+.benefit p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.booking {
+  background: #fffdf7;
+  max-width: 700px;
+  margin: auto;
+  border: 1px solid #e5dfce;
+  border-radius: 18px;
+  padding: 35px;
+}
+
+.booking h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.booking p {
+  color: #777;
+  margin-bottom: 22px;
+}
+
+.booking input, .booking select, .booking textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd8c8;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+}
+
+.booking button { width: 100%; }
+
+footer {
+  background: #233b27;
+  color: white;
+  padding: 35px 7%;
+  text-align: center;
+  line-height: 2;
+}
+
+@media(max-width:750px) {
+  header { padding: 17px 5%; }
+  nav { display: none; }
+  .hero { padding: 55px 7%; }
+  .hero-image { width: 100%; max-height: 280px; }
+  .doctors { grid-template-columns: 1fr; }
+  .benefits { grid-template-columns: repeat(2,1fr); }
+  .section { padding: 55px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌿 Ayurvedic Care</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#doctors">Our Doctors</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#booking">Book Consultation</a>
+  </nav>
+  <a href="#booking" class="btn">Book Now</a>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Your Journey to a <span>Healthier Life</span> Begins Here</h1>
+    <p>
+      Connect with qualified Ayurvedic doctors for personalised
+      consultations, health guidance and lifestyle recommendations.
+      Take a step towards balanced and mindful living.
+    </p>
+    <a href="#doctors" class="btn">Meet Our Doctors →</a>
+  </div>
+
+  <img class="hero-image"
+  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900"
+  alt="Natural wellness">
+</section>
+
+<section class="section" id="doctors">
+
+  <div class="section-heading">
+    <h2>Meet Our Ayurvedic Doctors</h2>
+    <p>Professional guidance for your wellness journey.</p>
+  </div>
+
+  <div class="doctors">
+
+    <!-- DOCTOR 1 -->
+    <div class="doctor-card">
+      <img src="doctor1.jpg" alt="Doctor 1">
+
+      <h3>Doctor 1</h3>
+      <p class="qualification">Qualification: Update Later</p>
+      <span class="tag">Ayurvedic Physician</span>
+
+      <p><strong>Specialisation:</strong> Update Later</p>
+      <p><strong>Experience:</strong> Update Later</p>
+      <p><strong>Languages:</strong> Update Later</p>
+
+      <a href="#booking" class="btn"
+      onclick="selectDoctor('Doctor 1')">
+      Book Consultation
+      </a>
+    </div>
+
+    <!-- DOCTOR 2 -->
+    <div class="doctor-card">
+      <img src="doctor2.jpg" alt="Doctor 2">
+
+      <h3>Doctor 2</h3>
+      <p class="qualification">Qualification: Update Later</p>
+      <span class="tag">Ayurvedic Physician</span>
+
+      <p><strong>Specialisation:</strong> Update Later</p>
+      <p><strong>Experience:</strong> Update Later</p>
+      <p><strong>Languages:</strong> Update Later</p>
+
+      <a href="#booking" class="btn"
+      onclick="selectDoctor('Doctor 2')">
+      Book Consultation
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section benefits" id="benefits">
+
+  <div class="benefit">
+    <div class="symbol">🌿</div>
+    <h3>Natural Approach</h3>
+    <p>Personalised Ayurvedic health guidance.</p>
+  </div>
+
+  <div class="benefit">
+    <div class="symbol">🩺</div>
+    <h3>Doctor Guidance</h3>
+    <p>Consult with Ayurvedic professionals.</p>
+  </div>
+
+  <div class="benefit">
+    <div class="symbol">🧘</div>
+    <h3>Lifestyle Care</h3>
+    <p>Guidance on diet and healthy routines.</p>
+  </div>
+
+  <div class="benefit">
+    <div class="symbol">💚</div>
+    <h3>Personal Attention</h3>
+    <p>Consultation based on your needs.</p>
+  </div>
+
+</section>
+
+<section class="section" id="booking">
+
+  <div class="booking">
+    <h2>Book Your Consultation</h2>
+    <p>Fill in your details to request an appointment.</p>
+
+    <form onsubmit="bookAppointment(event)">
+
+      <input type="text" id="patientName"
+      placeholder="Your Full Name" required>
+
+      <input type="tel" id="patientPhone"
+      placeholder="Mobile Number" required>
+
+      <select id="doctorSelect" required>
+        <option value="">Select Doctor</option>
+        <option value="Doctor 1">Doctor 1</option>
+        <option value="Doctor 2">Doctor 2</option>
+      </select>
+
+      <select id="consultationType" required>
+        <option value="">Consultation Type</option>
+        <option>Online Consultation</option>
+        <option>In-person Consultation</option>
+      </select>
+
+      <input type="date" id="appointmentDate" required>
+
+      <textarea id="message" rows="4"
+      placeholder="Briefly describe your consultation request (optional)"></textarea>
+
+      <button type="submit" class="btn">
+        Request Appointment via WhatsApp
+      </button>
+
+    </form>
+  </div>
+
+</section>
+
+<footer>
+  <h2>🌿 Ayurvedic Care</h2>
+  <p>Personalised Ayurvedic Consultation</p>
+  <p>© 2026 Ayurvedic Consultation. All Rights Reserved.</p>
+</footer>
+
+<script>
+function selectDoctor(name) {
+  document.getElementById("doctorSelect").value = name;
+}
+
+function bookAppointment(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("patientName").value;
+  const phone = document.getElementById("patientPhone").value;
+  const doctor = document.getElementById("doctorSelect").value;
+  const type = document.getElementById("consultationType").value;
+  const date = document.getElementById("appointmentDate").value;
+  const message = document.getElementById("message").value;
+
+  // Replace with your WhatsApp business number.
+  const whatsappNumber = "91XXXXXXXXXX";
+
+  const text =
+    "Appointment Request\n\n" +
+    "Patient: " + name + "\n" +
+    "Mobile: " + phone + "\n" +
+    "Doctor: " + doctor + "\n" +
+    "Type: " + type + "\n" +
+    "Date: " + date + "\n" +
+    "Request: " + message;
+
+  window.open(
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
